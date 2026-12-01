@@ -1,0 +1,16 @@
+{
+  "name": "WASHI GROUP Accountant",
+  "short_name": "WASHI Accountant",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f5f3ee",
+  "theme_color": "#0d1b2a",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
