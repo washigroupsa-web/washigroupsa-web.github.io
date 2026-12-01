@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0d1b2a">
+  <title>WASHI GROUP Accountant</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <style>
+    :root{--navy:#0d1b2a;--navy2:#15283d;--gold:#c7a767;--bg:#f5f3ee;--card:#fff;--ink:#17202a;--muted:#6b7280;--line:#e5e7eb;--good:#0f8a5f;--bad:#b42318}
+    *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+    header{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;padding:20px 18px;position:sticky;top:0;z-index:5;box-shadow:0 4px 18px #0002}
+    .head{max-width:1180px;margin:auto;display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}.brand h1{margin:0;font-size:20px}.brand small{color:#d8dee8}
+    .badge{border:1px solid #ffffff33;background:#ffffff12;border-radius:999px;padding:8px 12px;font-size:12px}
+    main{max-width:1180px;margin:18px auto;padding:0 14px 40px}
+    .notice{background:#fff8e7;border:1px solid #ead29e;border-radius:14px;padding:12px 14px;margin-bottom:14px;font-size:13px;color:#6f541d}
+    .tabs{display:flex;gap:8px;overflow:auto;padding:2px 0 12px}.tab{border:0;background:#e8e4da;color:#26323f;padding:10px 14px;border-radius:999px;white-space:nowrap;font-weight:700}.tab.active{background:var(--navy);color:#fff}
+    .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:0 6px 20px #1b25300a}
+    .kpi .label{font-size:12px;color:var(--muted)}.kpi .value{font-size:24px;font-weight:800;margin-top:5px}.kpi .sub{font-size:11px;color:var(--muted);margin-top:4px}
+    .section{margin-top:14px}.section h2{font-size:16px;margin:0 0 12px}
+    .toolbar{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:10px}.actions{display:flex;gap:8px;flex-wrap:wrap}
+    button,.btn{border:0;border-radius:10px;padding:10px 12px;font-weight:700;cursor:pointer}.primary{background:var(--navy);color:#fff}.secondary{background:#ede9df;color:#1f2937}.danger{background:#fff0ee;color:var(--bad)}.success{background:#e8f7f1;color:var(--good)}
+    table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}th{color:#4b5563;font-size:12px;background:#fafafa;position:sticky;top:0}
+    .table-wrap{overflow:auto;max-height:520px;border:1px solid var(--line);border-radius:12px}
+    .empty{padding:28px;text-align:center;color:var(--muted)}
+    form{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.field{display:flex;flex-direction:column;gap:5px}.field label{font-size:12px;color:#4b5563}.field input,.field select{border:1px solid #d7dbe0;border-radius:10px;padding:10px;background:#fff;font:inherit}
+    .full{grid-column:1/-1}.modal{display:none;position:fixed;inset:0;background:#08101bbb;z-index:20;padding:20px;align-items:center;justify-content:center}.modal.open{display:flex}.modal-box{width:min(920px,100%);max-height:90vh;overflow:auto;background:#fff;border-radius:18px;padding:18px}
+    .modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.close{background:#f2f2f2}
+    .pill{display:inline-flex;padding:4px 8px;border-radius:999px;font-size:11px;font-weight:700}.p-art{background:#eef2ff;color:#3346a8}.p-bee{background:#fff3cc;color:#8a6510}.p-group{background:#edf7ef;color:#2f6f3e}
+    .split{display:grid;grid-template-columns:1.2fr .8fr;gap:12px}.bar-row{display:grid;grid-template-columns:90px 1fr 80px;gap:8px;align-items:center;margin:10px 0}.bar{height:10px;background:#ece7dc;border-radius:999px;overflow:hidden}.bar>i{display:block;height:100%;background:var(--gold);border-radius:999px}
+    footer{max-width:1180px;margin:0 auto;padding:0 14px 25px;color:var(--muted);font-size:11px;text-align:center}
+    @media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}form{grid-template-columns:repeat(2,1fr)}.split{grid-template-columns:1fr}}
+    @media(max-width:560px){.grid{grid-template-columns:1fr}form{grid-template-columns:1fr}.head{align-items:flex-start}.bar-row{grid-template-columns:72px 1fr 60px}.card{padding:13px}}
+  </style>
+</head>
+<body>
+<header><div class="head"><div class="brand"><h1>WASHI GROUP Accountant</h1><small>نظام محاسبي إداري — WASHI ART / WASHI BEE</small></div><div class="badge" id="saveState">محفوظ على هذا الجهاز</div></div></header>
+<main>
+  <div class="notice"><strong>نسخة V0.1:</strong> تعمل الآن كموقع مستقل وقابلة للإضافة والحذف والتعديل. البيانات التي تدخلها في هذه النسخة تُحفظ محليًا على الجهاز، ولا تُرفع إلى GitHub. المزامنة السحابية متعددة الأجهزة ستُربط لاحقًا بقاعدة بيانات خاصة.</div>
+  <div class="tabs">
+    <button class="tab active" data-view="dashboard">لوحة التحكم</button>
+    <button class="tab" data-view="transactions">العمليات</button>
+    <button class="tab" data-view="inventory">المخزون</button>
+    <button class="tab" data-view="suppliers">الموردون</button>
+    <button class="tab" data-view="backup">النسخ الاحتياطي</button>
+  </div>
+
+  <section id="dashboard" class="view">
+    <div class="grid">
+      <div class="card kpi"><div class="label">إجمالي المبيعات SAR</div><div class="value" id="kSales">0.00</div><div class="sub">عمليات نوعها بيع</div></div>
+      <div class="card kpi"><div class="label">إجمالي المشتريات SAR</div><div class="value" id="kPurchases">0.00</div><div class="sub">المبالغ المدخلة بالريال فقط</div></div>
+      <div class="card kpi"><div class="label">إجمالي المصاريف SAR</div><div class="value" id="kExpenses">0.00</div><div class="sub">مصاريف مباشرة وعامة</div></div>
+      <div class="card kpi"><div class="label">صافي الحركة SAR</div><div class="value" id="kNet">0.00</div><div class="sub">مبيعات - مشتريات - مصاريف</div></div>
+    </div>
+    <div class="split section">
+      <div class="card"><h2>الحركة حسب العلامة</h2><div id="brandBars"></div></div>
+      <div class="card"><h2>حالة النظام</h2>
+        <div class="bar-row"><span>WASHI ART</span><div class="bar"><i style="width:100%"></i></div><b id="artCount">0</b></div>
+        <div class="bar-row"><span>WASHI BEE</span><div class="bar"><i style="width:100%"></i></div><b id="beeCount">0</b></div>
+        <div class="bar-row"><span>GROUP</span><div class="bar"><i style="width:100%"></i></div><b id="groupCount">0</b></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="transactions" class="view" hidden>
+    <div class="card section">
+      <div class="toolbar"><h2>العمليات المالية</h2><div class="actions"><button class="primary" id="addTx">+ إضافة عملية</button><button class="secondary" id="clearTx">مسح الكل</button></div></div>
+      <div class="table-wrap"><table><thead><tr><th>التاريخ</th><th>العلامة</th><th>النوع</th><th>البيان</th><th>المبلغ</th><th>العملة</th><th></th></tr></thead><tbody id="txBody"></tbody></table></div>
+    </div>
+  </section>
+
+  <section id="inventory" class="view" hidden>
+    <div class="card section">
+      <div class="toolbar"><h2>المخزون</h2><div class="actions"><button class="primary" id="addInv">+ إضافة صنف</button></div></div>
+      <div class="table-wrap"><table><thead><tr><th>العلامة</th><th>SKU</th><th>الصنف</th><th>الكمية</th><th>الوحدة</th><th>تكلفة الوحدة</th><th>العملة</th><th></th></tr></thead><tbody id="invBody"></tbody></table></div>
+    </div>
+  </section>
+
+  <section id="suppliers" class="view" hidden>
+    <div class="card section">
+      <div class="toolbar"><h2>الموردون</h2><div class="actions"><button class="primary" id="addSup">+ إضافة مورد</button></div></div>
+      <div class="table-wrap"><table><thead><tr><th>العلامة</th><th>المورد</th><th>الموقع</th><th>الهاتف</th><th>ملاحظة</th><th></th></tr></thead><tbody id="supBody"></tbody></table></div>
+    </div>
+  </section>
+
+  <section id="backup" class="view" hidden>
+    <div class="card section"><h2>النسخ الاحتياطي والنقل</h2>
+      <p style="color:var(--muted);font-size:13px">صدّر ملف JSON لنقل بياناتك لجهاز آخر أو للاحتفاظ بنسخة احتياطية. الاستيراد يستبدل بيانات هذا الجهاز بعد التأكيد.</p>
+      <div class="actions"><button class="primary" id="exportBtn">تصدير نسخة</button><label class="btn secondary" for="importFile">استيراد نسخة</label><input id="importFile" type="file" accept="application/json" hidden><button class="danger" id="resetBtn">تهيئة النظام</button></div>
+    </div>
+  </section>
+</main>
+<footer>WASHI GROUP Accountant V0.1 — لا تُخزن أسرار أو كلمات مرور داخل الكود العام.</footer>
+
+<div class="modal" id="modal"><div class="modal-box"><div class="modal-head"><h2 id="modalTitle">إضافة</h2><button class="close" id="closeModal">إغلاق</button></div><form id="dynamicForm"></form></div></div>
+<script>
+const KEY='washi-accountant-v01';
+let db=load()||{transactions:[],inventory:[],suppliers:[]};
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+function load(){try{return JSON.parse(localStorage.getItem(KEY))}catch(e){return null}}
+function save(){localStorage.setItem(KEY,JSON.stringify(db));$('#saveState').textContent='تم الحفظ ✓';setTimeout(()=>$('#saveState').textContent='محفوظ على هذا الجهاز',1000);render()}
+function money(n){return (Number(n)||0).toLocaleString('ar-SA',{minimumFractionDigits:2,maximumFractionDigits:2})}
+function pill(b){return '<span class="pill '+(b==='ART'?'p-art':b==='BEE'?'p-bee':'p-group')+'">'+b+'</span>'}
+function render(){
+  const sar=db.transactions.filter(x=>x.currency==='SAR');
+  const sum=t=>sar.filter(x=>x.type===t).reduce((a,b)=>a+Number(b.amount||0),0);
+  const sales=sum('بيع'), pur=sum('شراء'), exp=sum('مصروف');
+  $('#kSales').textContent=money(sales); $('#kPurchases').textContent=money(pur); $('#kExpenses').textContent=money(exp); $('#kNet').textContent=money(sales-pur-exp);
+  ['ART','BEE','GROUP'].forEach(b=>$('#'+b.toLowerCase()+'Count')&&( $('#'+b.toLowerCase()+'Count').textContent=db.transactions.filter(x=>x.brand===b).length ));
+  const brandTotals=['ART','BEE','GROUP'].map(b=>({b,v:sar.filter(x=>x.brand===b).reduce((a,x)=>a+(x.type==='بيع'?1:-1)*Number(x.amount||0),0)}));
+  const mx=Math.max(1,...brandTotals.map(x=>Math.abs(x.v)));
+  $('#brandBars').innerHTML=brandTotals.map(x=>'<div class="bar-row"><span>'+x.b+'</span><div class="bar"><i style="width:'+Math.min(100,Math.abs(x.v)/mx*100)+'%"></i></div><b>'+money(x.v)+'</b></div>').join('');
+  $('#txBody').innerHTML=db.transactions.length?db.transactions.map((x,i)=>'<tr><td>'+esc(x.date)+'</td><td>'+pill(x.brand)+'</td><td>'+esc(x.type)+'</td><td>'+esc(x.description)+'</td><td>'+money(x.amount)+'</td><td>'+esc(x.currency)+'</td><td><button class="danger" onclick="delRow(\'transactions\','+i+')">حذف</button></td></tr>').join(''):'<tr><td colspan="7" class="empty">لا توجد عمليات بعد</td></tr>';
+  $('#invBody').innerHTML=db.inventory.length?db.inventory.map((x,i)=>'<tr><td>'+pill(x.brand)+'</td><td>'+esc(x.sku||'—')+'</td><td>'+esc(x.item)+'</td><td>'+esc(x.qty)+'</td><td>'+esc(x.unit)+'</td><td>'+money(x.cost)+'</td><td>'+esc(x.currency)+'</td><td><button class="danger" onclick="delRow(\'inventory\','+i+')">حذف</button></td></tr>').join(''):'<tr><td colspan="8" class="empty">لا توجد أصناف بعد</td></tr>';
+  $('#supBody').innerHTML=db.suppliers.length?db.suppliers.map((x,i)=>'<tr><td>'+pill(x.brand)+'</td><td>'+esc(x.name)+'</td><td>'+esc(x.location||'—')+'</td><td>'+esc(x.phone||'—')+'</td><td>'+esc(x.note||'—')+'</td><td><button class="danger" onclick="delRow(\'suppliers\','+i+')">حذف</button></td></tr>').join(''):'<tr><td colspan="6" class="empty">لا يوجد موردون بعد</td></tr>';
+}
+function esc(s){return String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[m]))}
+window.delRow=(k,i)=>{if(confirm('حذف هذا السجل؟')){db[k].splice(i,1);save()}}
+$$('.tab').forEach(b=>b.onclick=()=>{$$('.tab').forEach(x=>x.classList.remove('active'));b.classList.add('active');$$('.view').forEach(v=>v.hidden=true);$('#'+b.dataset.view).hidden=false});
+const modal=$('#modal'), form=$('#dynamicForm');
+$('#closeModal').onclick=()=>modal.classList.remove('open'); modal.onclick=e=>{if(e.target===modal)modal.classList.remove('open')};
+function openForm(kind){
+  const cfg={
+    transactions:{title:'إضافة عملية',fields:[['date','التاريخ','date'],['brand','العلامة','select',['ART','BEE','GROUP']],['type','النوع','select',['بيع','شراء','مصروف','دفعة']],['description','البيان','text'],['amount','المبلغ','number'],['currency','العملة','select',['SAR','EGP','EUR','USD']]]},
+    inventory:{title:'إضافة صنف',fields:[['brand','العلامة','select',['ART','BEE','GROUP']],['sku','SKU','text'],['item','الصنف','text'],['qty','الكمية','number'],['unit','الوحدة','text'],['cost','تكلفة الوحدة','number'],['currency','العملة','select',['SAR','EGP','EUR','USD']]]},
+    suppliers:{title:'إضافة مورد',fields:[['brand','العلامة','select',['ART','BEE','GROUP']],['name','اسم المورد','text'],['location','الموقع','text'],['phone','الهاتف','text'],['note','ملاحظة','text']]}
+  }[kind];
+  $('#modalTitle').textContent=cfg.title;
+  form.innerHTML=cfg.fields.map(f=>'<div class="field"><label>'+f[1]+'</label>'+(f[2]==='select'?'<select name="'+f[0]+'">'+f[3].map(o=>'<option>'+o+'</option>').join('')+'</select>':'<input name="'+f[0]+'" type="'+f[2]+'" '+(f[2]==='number'?'step="0.01"':'')+' required>')+'</div>').join('')+'<div class="full actions"><button class="primary" type="submit">حفظ</button></div>';
+  form.onsubmit=e=>{e.preventDefault();const fd=new FormData(form),obj={};cfg.fields.forEach(f=>obj[f[0]]=fd.get(f[0]));db[kind].push(obj);save();modal.classList.remove('open')};
+  modal.classList.add('open');
+}
+$('#addTx').onclick=()=>openForm('transactions');$('#addInv').onclick=()=>openForm('inventory');$('#addSup').onclick=()=>openForm('suppliers');
+$('#clearTx').onclick=()=>{if(confirm('مسح جميع العمليات المالية؟')){db.transactions=[];save()}};
+$('#exportBtn').onclick=()=>{const blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='WASHI_GROUP_Accountant_Backup_'+new Date().toISOString().slice(0,10)+'.json';a.click();URL.revokeObjectURL(a.href)};
+$('#importFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const j=JSON.parse(await f.text());if(!j.transactions||!j.inventory||!j.suppliers)throw 0;if(confirm('استبدال بيانات هذا الجهاز بالنسخة المستوردة؟')){db=j;save()}}catch{alert('ملف النسخة غير صالح')}e.target.value=''};
+$('#resetBtn').onclick=()=>{if(confirm('تهيئة النظام ومسح بيانات هذا الجهاز؟')){localStorage.removeItem(KEY);db={transactions:[],inventory:[],suppliers:[]};render()}};
+if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});
+render();
+</script>
+</body></html>
