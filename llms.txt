@@ -1,0 +1,27 @@
+# WASHI GROUP | مجموعة وشي
+
+> مجموعة وشي: مجموعة إبداعية سعودية أسستها العنود النعيمي. تضم علامتي وشي آرت (استنسل فني وزخرفي، بودرة المخمل، ومنتجات MDF وأكريليك للأشغال اليدوية والديكور) ووشي بي (منتجات عناية مستوحاة من الطبيعة اليونانية، تشمل العطور).
+> WASHI GROUP is a Saudi creative group founded by Alanood Alnaimi (العنود النعيمي). Its brands are WASHI ART (decorative stencils, velvet powder, MDF and acrylic craft supplies) and WASHI BEE (Greek-nature-inspired care products, including perfumes).
+
+## Brands | العلامات
+
+- [WASHI ART | وشي آرت](https://washigroupsa-web.github.io/washi-art.html): art stencils and craft supplies. Store: https://washiart-sa.com/
+- [WASHI BEE | وشي بي](https://washigroupsa-web.github.io/washi-bee.html): care products inspired by Greek nature, including perfumes. Store: https://salla.sa/washi-bee
+
+## Founder | المؤسِّسة
+
+- [العنود النعيمي | Alanood Alnaimi](https://washigroupsa-web.github.io/alanood-alnaimi.html): Saudi businesswoman and designer, founder and owner of WASHI GROUP.
+
+## Official pages | الصفحات الرسمية
+
+- [WASHI GROUP homepage](https://washigroupsa-web.github.io/)
+- [About WASHI GROUP](https://washigroupsa-web.github.io/about-washi-group.html)
+- [About WASHI ART](https://washigroupsa-web.github.io/about-washi-art.html)
+- [About WASHI BEE](https://washigroupsa-web.github.io/about-washi-bee.html)
+- [About Alanood Alnaimi](https://washigroupsa-web.github.io/about-alanood-alnaimi.html)
+
+## Reference
+
+- Sitemap: https://washigroupsa-web.github.io/sitemap.xml
+- Perfumes are part of WASHI BEE; there is no separate WASHI PARFUM brand.
+- Correct name spelling: العنود النعيمي (Alanood Alnaimi).
